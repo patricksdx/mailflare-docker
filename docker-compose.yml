@@ -31,7 +31,7 @@ services:
       default: {}
       mailflare-smtp:
         aliases:
-          - "${SMTP_NETWORK_ALIAS:-mailflare}"
+          - "${SMTP_NETWORK_ALIAS:-${COMPOSE_PROJECT_NAME:-mailflare}-mailflare}"
     volumes:
       - mailflare-data:/data
 
