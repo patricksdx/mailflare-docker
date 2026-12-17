@@ -25,10 +25,20 @@ services:
       AI_BASE_URL: ${AI_BASE_URL:-}
       AI_API_KEY: ${AI_API_KEY:-}
       AI_MODEL: ${AI_MODEL:-gpt-4o-mini}
-    ports:
-      - "25:25" # inbound SMTP (point your domain's MX here)
+    expose:
+      - "${SMTP_INBOUND_PORT:-25}"
+    networks:
+      default: {}
+      mailflare-smtp:
+        aliases:
+          - "${SMTP_NETWORK_ALIAS:-mailflare}"
     volumes:
       - mailflare-data:/data
+
+networks:
+  mailflare-smtp:
+    external: true
+    name: mailflare-smtp
 
 volumes:
   mailflare-data:
