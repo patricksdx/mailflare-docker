@@ -1,7 +1,7 @@
 services:
   mailflare:
     build:
-      context: https://github.com/hieunc229/mailflare.git#main
+      context: https://github.com/patricksdx/mailflare.git#fix/dockerfile-copy-plugin-version-prompt
       dockerfile: Dockerfile
       args:
         NEXT_PUBLIC_TURNSTILE_SITE_KEY: ${NEXT_PUBLIC_TURNSTILE_SITE_KEY:-}
